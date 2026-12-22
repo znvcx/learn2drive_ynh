@@ -1,0 +1,1 @@
+Learn2Drive works without any external service. The AI features are optional: they call the provider you choose (Anthropic, OpenAI, Google…) with **your own API key**, and that provider bills the usage.

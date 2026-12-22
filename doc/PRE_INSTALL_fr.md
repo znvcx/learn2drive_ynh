@@ -1,0 +1,1 @@
+Learn2Drive fonctionne sans aucun service externe. L'IA est facultative : elle fait appel au fournisseur que tu choisis (Anthropic, OpenAI, Google…) avec **ta propre clé API**, et c'est lui qui facture l'usage.

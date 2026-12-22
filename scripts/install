@@ -1,0 +1,68 @@
+#!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+#=================================================
+# INITIALIZE AND STORE SETTINGS
+#=================================================
+
+# Secret qui chiffre les clés API d’IA dans la base. Conservé dans les réglages de l'application
+# (et donc dans ses sauvegardes) : sans lui, les clés enregistrées deviendraient illisibles.
+app_secret=$(ynh_string_random --length=64)
+ynh_app_setting_set --key=app_secret --value="$app_secret"
+
+# Code d'installation : le premier compte créé avec ce code devient administrateur.
+# Il est affiché dans le message de fin d'installation.
+setup_code=$(ynh_string_random --length=12)
+ynh_app_setting_set --key=setup_code --value="$setup_code"
+
+#=================================================
+# DOWNLOAD, CHECK AND UNPACK SOURCE
+#=================================================
+ynh_script_progression "Setting up source files..."
+
+ynh_setup_source --dest_dir="$install_dir"
+chown -R "$app:www-data" "$install_dir"
+
+#=================================================
+# INSTALL DEPENDENCIES
+#=================================================
+ynh_script_progression "Installing Node.js dependencies..."
+
+_learn2drive_npm_install
+
+#=================================================
+# APP INITIAL CONFIGURATION
+#=================================================
+ynh_script_progression "Adding $app's configuration..."
+
+_learn2drive_write_env
+
+#=================================================
+# SYSTEM CONFIGURATION
+#=================================================
+ynh_script_progression "Adding system configurations related to $app..."
+
+ynh_config_add_nginx
+
+ynh_config_add_systemd
+
+yunohost service add "$app" --description="Learn2Drive, learning to drive, step by step"
+
+#=================================================
+# START SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Starting $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="start" --wait_until="Learn2Drive tourne sur" --log_path="systemd"
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "Installation of $app completed"
