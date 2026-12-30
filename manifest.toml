@@ -7,7 +7,7 @@ name = "Learn2Drive"
 description.en = "Teach your children to drive, step by step, and follow their progress"
 description.fr = "Apprends la conduite pratique à tes enfants, étape par étape, et suis leurs progrès"
 
-version = "0.1.5~ynh1"
+version = "0.1.6~ynh1"
 
 maintainers = ["znvcx"]
 
@@ -55,8 +55,8 @@ ram.runtime = "150M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/znvcx/learn2drive/archive/refs/tags/v0.1.5.tar.gz"
-    sha256 = "84630e66596348734e0790b260e0cdb180e5a8e2a65434ca9a583e90e62746da"
+    url = "https://github.com/znvcx/learn2drive/archive/refs/tags/v0.1.6.tar.gz"
+    sha256 = "44e84398f2f279c9368dfbe967b5538a14128c4a3965dc6bb7874fb05b59f844"
     autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
